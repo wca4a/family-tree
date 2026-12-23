@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Family map · Arzt &amp; Mackintosh</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/leaflet.css">
+<link rel="stylesheet" href="assets/MarkerCluster.css">
+<link rel="stylesheet" href="map.css">
+</head>
+<body>
+<header>
+  <a class="back" id="treeLink" href="./"><span>←</span> Tree</a>
+  <div class="brand"><div class="eyebrow">Arzt &amp; Mackintosh</div><h1>Family map</h1></div>
+  <div id="totals" class="totals"></div>
+  <button id="about" title="About this map">About <span>the map</span></button>
+</header>
+<main>
+  <aside>
+    <div id="filters">
+      <div class="query">
+        <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></svg>
+        <input id="search" type="search" placeholder="Search places, names or IDs" spellcheck="false" aria-label="Search places, names or IDs"/>
+      </div>
+      <div class="options">
+        <select id="region" aria-label="Country"><option value="">All countries</option></select>
+        <select id="branch" aria-label="Family branch"><option value="">Both branches</option><option value="2">Father’s side</option><option value="3">Mother’s side</option></select>
+      </div>
+    </div>
+    <div id="focus" hidden></div>
+    <div class="status"><span id="summary" aria-live="polite"></span><button id="reset">Reset</button></div>
+    <div id="list" aria-label="Place and family directory" tabindex="-1"></div>
+  </aside>
+  <section id="mapwrap" aria-label="Interactive world map">
+    <div id="map"></div>
+    <button id="fit" title="Fit current results" aria-label="Fit current results"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/><circle cx="12" cy="12" r="3"/></svg></button>
+    <div class="legend"><span class="disc"></span>People <span class="dot"></span>Grouped places</div>
+    <div id="offline" hidden>Street map unavailable · Place index still works</div>
+  </section>
+</main>
+<dialog id="guide">
+  <div class="eyebrow">Reading the map</div>
+  <h2>Where the family appears in records</h2>
+  <p>Choose a place to see everyone connected to it. Select a name to read the tree entry, or use <b>All places</b> to trace one person. Search also works with a tree ID such as A-192.</p>
+  <p>Mint circles count distinct people. Larger dark circles group nearby places. Someone with multiple paths in the tree counts once at each place. A person may appear at both the county and town level.</p>
+  <p>Points mark approximate centers using present-day boundaries. A place may represent a parish, service posting, property or family record. It does not always mean the person lived there. “Possible” marks a tentative place. “Probable link” describes the connection in the family tree.</p>
+  <p>This snapshot omits living people’s details. It covers the places identified in the ancestor profiles. You can check the selected sources in each tree entry. Some archives require a subscription.</p>
+  <p class="credits">Coordinates adapted in part from <a href="https://www.geonames.org/">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Overview from <a href="https://www.naturalearthdata.com/">Natural Earth</a> via world-atlas. Detailed maps © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.</p>
+  <form method="dialog"><button>Close</button></form>
+</dialog>
+<script src="assets/leaflet.js"></script>
+<script src="assets/leaflet.markercluster.js"></script>
+<script src="assets/world.js"></script>
+<script src="data.js"></script>
+<script src="map.js"></script>
+</body>
+</html>
