@@ -133,6 +133,8 @@ function show(id,focus=true){
  const main='<div class="detailtop"><span class="label">'+t.id+' &nbsp; · &nbsp; '+esc(t.relation)+'</span><button id="close" aria-label="Close details">×</button></div>'+
  '<h2>'+esc(t.title)+'</h2><div class="years">'+esc(t.dates||'Private entry')+'<span class="badge '+klass+'">'+proof+'</span></div><p class="prose">'+esc(t.summary)+'</p>'+
  (t.locations.length?'<a class="readprofile" href="map.html?person='+t.id+'">View '+t.locations.length+(t.locations.length===1?' place':' places')+' on the map →</a>':'')+
+ (t.status!=='living'?'<a class="readprofile" href="library.html?person='+t.id+'">See references in the library →</a>':'')+
+ (t.status!=='living'&&firstSide(t)?'<a class="readprofile" href="'+(firstSide(t)==='2'?'paternal':'maternal')+'.html#'+t.id.toLowerCase()+'">Read the full profile →</a>':'')+
  sec('Other paths to this person',alternate)+sec('Family connections',parents+relLink(t.childId))+
  (t.warmingEvidenceNeeded?sec(!has?'Where this line stops':'What to check next',esc(t.warmingEvidenceNeeded)):'')+
  (citations?sec('Selected references','<ul class="cites">'+citations+'</ul>'):'')+

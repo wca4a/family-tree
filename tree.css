@@ -125,3 +125,11 @@ footer{border-top:1px solid var(--border);padding:12px 26px;justify-content:spac
 .atlas:hover{background:#2d4842;text-decoration:none}
 @media(max-width:540px){.atlas{padding:7px 9px;gap:.3rem}footer a{display:none}}
 @media(max-width:355px){.atlas svg{display:none}h1{font-size:17px}}
+
+nav{gap:9px;flex:none}.brand{min-width:0}.atlas .brief{display:none}
+.atlas.library{background:#3a2f1f;color:#f6d39d;border-color:#7d6337}
+.atlas.library:hover{background:#4a3c27}
+.readprofile+.readprofile{margin-top:7px}
+@media(max-width:920px){#meta{display:none}}
+@media(max-width:640px){.atlas svg{display:none}}
+@media(max-width:540px){nav{gap:6px}.kicker{letter-spacing:.07em}.atlas .full{display:none}.atlas .brief{display:inline}}

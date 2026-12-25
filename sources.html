@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Document inventory · Arzt &amp; Mackintosh</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="library.css">
+<link rel="stylesheet" href="inventory.css">
+</head>
+<body id="top">
+<a class="skip" href="#records">Skip to the records</a>
+<header>
+  <a class="brand" href="index.html">Arzt &amp; Mackintosh</a>
+  <nav aria-label="Family pages">
+    <a href="library.html">Library</a>
+    <a class="page" href="index.html">Tree</a>
+    <a class="page" href="map.html">Map</a>
+  </nav>
+</header>
+<main>
+  <section class="band intro" aria-labelledby="page-title">
+    <div class="kicker">Research library <span>/</span> Historical records</div>
+    <h1 id="page-title">Document inventory</h1>
+    <div id="overview">
+      <p class="lede">Find a historical document by name, place or year, then open it at its archive.</p>
+      <p id="totals"></p>
+      <p class="about">Select a name to see that person’s references, or an ID to open the tree. Some archives require a subscription. The <a href="library.html#sources">source directory</a> groups the citations for each person in the tree.</p>
+      <p class="downloads"><span>Download as a table</span> <a href="inventory.csv" download>Inventory CSV</a></p>
+    </div>
+  </section>
+
+  <section class="band" id="records" aria-labelledby="records-title">
+    <a id="back" href="sources.html" hidden></a>
+    <nav id="kinds" aria-label="Kind of record" hidden>
+      <a href="sources.html" data-kind="source">Historical documents <span></span></a>
+      <a href="sources.html?kind=comparison" data-kind="comparison">Research comparisons <span></span></a>
+    </nav>
+    <h2 id="records-title" tabindex="-1">Historical documents</h2>
+    <p class="about" id="about-source">These entries describe historical records. An entry marked “No tree entry” has not been assigned to a person in the public tree.</p>
+    <div class="caution" id="about-comparison" role="note" hidden>
+      <b>A candidate match is not evidence of identity.</b>
+      <p>Each comparison looks at a possible match. The record may belong to someone else with a similar name, age or place. A comparison does not prove a link in the tree.</p>
+    </div>
+    <p id="fallback">The inventory could not load on this page. The Inventory CSV above holds the public list.</p>
+    <form id="finder" role="search" aria-label="Document inventory" action="sources.html" autocomplete="off" hidden>
+      <div class="field wide"><label for="q">Search</label><input type="search" id="q" name="q" placeholder="Name, spelling, place, year or A-192" spellcheck="false" enterkeyhint="search"></div>
+      <div class="field"><label for="group">Record type</label><select id="group" name="group"></select></div>
+      <div class="field"><label for="tree">Tree entry</label><select id="tree" name="tree"><option value="">All records</option><option value="linked">With a tree entry</option><option value="open">No tree entry</option></select></div>
+      <button type="button" id="clear">Clear all</button>
+    </form>
+    <p id="status" role="status" tabindex="-1"></p>
+    <p id="empty" hidden></p>
+    <ol id="results"></ol>
+    <button type="button" id="more" hidden></button>
+  </section>
+</main>
+<footer class="band">
+  <p>This public edition omits living people’s details.</p>
+  <nav aria-label="Page end"><a href="#top">Back to top</a><a href="library.html">Research library</a><a href="index.html">Family tree</a><a href="map.html">Family map</a></nav>
+</footer>
+<script src="data.js"></script>
+<script src="inventory-data.js"></script>
+<script src="inventory.js"></script>
+</body>
+</html>

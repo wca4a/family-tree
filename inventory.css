@@ -1,0 +1,39 @@
+/* Loaded after library.css, which holds the shared layout. */
+:root{--candidate:#f2ac8b}
+.intro{padding-bottom:40px}
+#overview .about{margin-top:14px}
+#records{background:#141a1d;border-top:1px solid var(--border)}
+#records>h2{font-size:34px;margin:0 0 9px}
+#back{display:inline-block;margin-bottom:20px;padding:8px 14px;border:1px solid #456961;border-radius:8px;background:#223633;font-size:14px}
+#back:hover{background:#2d4842;text-decoration:none}
+
+#kinds{display:flex;gap:5px;width:fit-content;max-width:100%;margin-bottom:30px;padding:5px;border:1px solid var(--border);border-radius:11px;background:var(--bg)}
+#kinds a{padding:8px 15px;border:1px solid transparent;border-radius:7px;font-weight:500;color:var(--muted)}
+#kinds a:hover{background:#20282b;text-decoration:none}
+#kinds a[aria-current]{border-color:var(--teal);background:#223633;color:var(--text)}
+#kinds a[data-kind=comparison][aria-current]{border:1px dashed var(--candidate);background:#38271f}
+#kinds span{margin-left:5px;font-size:13px;font-weight:400}
+
+.caution{max-width:820px;margin-top:14px;padding:16px 20px;border:1px dashed var(--candidate);border-left:4px solid var(--candidate);border-radius:9px;background:#2b201c;color:#ead9d0}
+.caution b{display:block;margin-bottom:5px;font:normal 20px/1.35 var(--serif);color:#fff0e7}
+
+.note small{color:var(--teal)}
+.origin span{display:block;overflow-wrap:anywhere}.origin .id{margin:7px 0 0}
+.people .as,.unlinked{color:var(--muted)}.unlinked{margin-top:9px;font-size:14px}
+.comparison{margin-top:12px;padding:18px 20px;border:1px dashed #a77560;border-left:4px solid var(--candidate);border-radius:9px;background:#211c1b}
+.comparison .note small{color:var(--candidate)}
+#more{display:block;margin:26px auto 0}
+
+@media(min-width:981px){form{grid-template-columns:2fr 1fr 1fr auto}}
+@media(max-width:700px){
+ .intro{padding-bottom:28px}
+ #records>h2{font-size:29px}
+ #kinds{width:100%;margin-bottom:24px}#kinds a{flex:1;min-width:0;padding:8px 6px;font-size:14px;line-height:1.35;text-align:center}
+ #kinds span{display:block;margin:0}
+ .caution,.comparison{padding:15px 16px}
+ .origin{align-items:center}.origin .id{margin:0}
+}
+@media print{
+ #kinds,#back,#more{display:none!important}
+ #records{border:0}.caution,.comparison{border-color:#777!important;break-inside:avoid}
+}
