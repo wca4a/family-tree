@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Research library · Janet’s family</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../library.css?v=e25f2fb7d3">
+<link rel="stylesheet" href="../trees.css?v=133dee2bf3">
+</head>
+<body id="top">
+<a class="skip" href="#sources">Skip to the source directory</a>
+<nav class="trees" aria-label="Choose a family tree"><span aria-hidden="true">Family trees</span><a href="../index.html">Arzt &amp; Mackintosh</a><a href="index.html" aria-current="true">Janet</a></nav>
+<header>
+  <a class="brand" href="index.html">Janet’s family</a>
+  <nav aria-label="Library and family pages">
+    <a href="#guides">Guides</a>
+    <a href="#sources">Sources</a>
+    <a class="page" href="index.html">Tree</a>
+  </nav>
+</header>
+<main>
+  <section class="band intro" aria-labelledby="page-title">
+    <h1 id="page-title">Janet’s family library</h1>
+    <p class="lede">Family guides with links to the archives that hold the records. This is the public edition, without details of living people.</p>
+    <ul class="quick" aria-label="Records and chart">
+      <li><a href="sources.html">Records and sources</a></li>
+      <li><a href="#sources">Source directory</a></li>
+      <li><a href="family-chart.html">Pedigree on screen</a></li>
+    </ul>
+    <ul class="paths">
+      <li class="card gold"><h2><a href="genealogy.html">Janet’s family history</a></h2><p>The families in Connemara, Poland, Germany, Pittsburgh and Ohio.</p></li>
+      <li class="card"><h2><a href="archion.html">German register transcripts</a></h2><p>Parish entries with English translations.</p></li>
+      <li class="card"><h2><a href="family-chart.pdf" type="application/pdf">Printable pedigree</a></h2><p>The family chart as a PDF.</p></li>
+    </ul>
+  </section>
+
+  <section class="band" id="guides" aria-labelledby="guides-title">
+    <h2 id="guides-title">Family guides</h2>
+    <h3 class="caps">Family lines</h3>
+    <ul class="lines">
+      <li class="card"><h4><a href="genealogy.html#the-joyce-family-in-pittsburgh">Joyce and Burke in Pittsburgh</a></h4></li>
+      <li class="card"><h4><a href="genealogy.html#a-marriage-in-connemara">Joyce and Burke in Connemara</a></h4></li>
+      <li class="card"><h4><a href="genealogy.html#two-families-in-poland">Czyżewski and Górski in Poland</a></h4></li>
+      <li class="card"><h4><a href="genealogy.html#which-fred-hugenberg">Hugenberg of Covington and Norwood</a></h4></li>
+      <li class="card"><h4><a href="genealogy.html#the-shoemakers-two-surnames">Braunlin and Reinoehl in Ohio</a></h4></li>
+      <li class="card"><h4><a href="genealogy.html#the-german-parish-books">Families in Baden and Württemberg</a></h4></li>
+      <li class="card"><h4><a href="genealogy.html#mary-theresas-parents">Bruckner and Berwind</a></h4></li>
+      <li class="card"><h4><a href="genealogy.html#two-families-in-southern-ohio">Frick, Gehres and Bock</a></h4></li>
+    </ul>
+    <h3 class="caps">Profiles and parish registers</h3>
+    <ul class="shelf">
+      <li class="card"><h4><a href="paternal.html">Paternal profiles</a></h4><p>People on the father’s side.</p></li>
+      <li class="card"><h4><a href="maternal.html">Maternal profiles</a></h4><p>People on the mother’s side.</p></li>
+      <li class="card"><h4><a href="sources.html">Records and sources</a></h4><p>What each record says.</p></li>
+      <li class="card"><h4><a href="family-chart.html">Pedigree on screen</a></h4><p>Every position in one chart.</p></li>
+    </ul>
+  </section>
+
+  <section class="band" id="sources" aria-labelledby="sources-title">
+    <h2 id="sources-title" tabindex="-1">Source directory</h2>
+    <p class="about">Each source links to its website and to the people connected with it. Some archives require a subscription. The <a href="sources.html">records and sources</a> page says what each one contains.</p>
+    <p id="totals"></p>
+    <p class="downloads"><span>Download as a table</span> <a href="ancestors.csv" download>Ancestors CSV</a> <a href="sources.csv" download>Sources CSV</a></p>
+    <p id="fallback">The directory could not load on this page. The Sources CSV above holds the public source list.</p>
+    <div id="person" hidden></div>
+    <form id="finder" role="search" aria-label="Source directory" action="library.html" autocomplete="off" hidden>
+      <div class="field wide"><label for="q">Search</label><input type="search" id="q" name="q" placeholder="Name, spelling, place, year or A-57" spellcheck="false" enterkeyhint="search"></div>
+      <div class="field"><label for="type">Record type</label><select id="type" name="type"><option value="">All types</option></select></div>
+      <div class="field"><label for="site">Website</label><select id="site" name="site"><option value="">All websites</option></select></div>
+      <div class="field"><label for="side">Family branch</label><select id="side" name="side"><option value="">Both branches</option><option value="2">Father’s side</option><option value="3">Mother’s side</option></select></div>
+      <button type="button" id="clear">Clear all</button>
+    </form>
+    <div id="names" hidden></div>
+    <p id="status" role="status" tabindex="-1"></p>
+    <p id="empty" hidden></p>
+    <ol id="results"></ol>
+    <nav id="pages" aria-label="Source pages" hidden></nav>
+  </section>
+</main>
+<footer class="band">
+  <p>This public edition omits living people’s details.</p>
+  <nav aria-label="Page end"><a href="#top">Back to top</a><a href="#guides">Family guides</a><a href="sources.html">Records and sources</a><a href="index.html">Family tree</a><a href="family-chart.html">Printable chart</a></nav>
+</footer>
+<script src="data.js?v=200dc2021a"></script>
+<script src="../library.js?v=facc16f2c2"></script>
+</body>
+</html>

@@ -5,23 +5,28 @@ const grade=t=>t.status==='living'?'private':t.confidence;
 const levels={high:'High',medium:'Probable',low:'Tentative',private:'Private'};
 const titles=Array.from({length:stats.maxGeneration+1},(_,g)=>['','Starting person','Parents','Grandparents','Great-grandparents'][g]??((g-3)+'× great-grandparents'));
 const firstSide=t=>t.ahnentafel===1?null:t.ahnentafel.toString(2).slice(0,2)==='10'?'2':'3';
-const memo=new Map(people.map(t=>[t.id,[t.title,t.dates,t.summary,t.relation,t.aliases,...t.locations].join(' ').toLowerCase()]));
+const fold=s=>String(s).toLowerCase().replace(/ł/g,'l').normalize('NFD').replace(/\p{M}/gu,'');
+const memo=new Map(people.map(t=>[t.id,fold([t.title,t.dates,t.summary,t.relation,t.aliases,...t.locations,t.places||''].map(s=>s||'').join(' '))]));
 const wide=()=>window.innerWidth>1070;
-let mode='graph',scale=1, depth=4, closed=new Set(), selected=null, preview=[], ix=0, autoSize=true;
+let mode='graph',scale=1, depth=4, closed=new Set(), selected=null, preview=[], ix=0, autoSize=true, rest=[0,0];
 const content=(el,html)=>{el.innerHTML=html};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function link(url,label){return '<a href="'+esc(url)+'" target="_blank" rel="noopener">'+esc(label)+'</a>'}
 function row(id){return tree.querySelector('[data-id="'+id+'"] > .row')}
+function place(el){
+ const r=el.getBoundingClientRect(),f=scale*el.offsetWidth/r.width,k=Math.abs(f-1)>.02?f:1;
+ return {left:r.left*k,right:r.right*k,top:r.top*k,bottom:r.bottom*k};
+}
 function center(id,always=false){
  const el=row(id);if(!el)return;
- const a=el.getBoundingClientRect(),b=tree.getBoundingClientRect();
+ const a=place(el),b=tree.getBoundingClientRect();
  let right=b.right;
  if(!wide()&&!detail.hidden&&window.innerWidth>640)right=detail.getBoundingClientRect().left;
  if(always||a.left<b.left+10||a.right>right-10||a.top<b.top+8||a.bottom>b.bottom-10){
   tree.scrollBy((a.left+a.right-b.left-right)/2,(a.top+a.bottom-b.top-b.bottom)/2);
  }
 }
-$('meta').innerHTML=['<b>'+stats.distinctPeople+'</b> people','<b>'+stats.totalNodes+'</b> positions','<b>'+stats.maxGeneration+'</b> generations','<b>'+stats.places+'</b> places'].map(x=>'<span>'+x+'</span>').join('');
+$('meta').innerHTML=['<b>'+stats.distinctPeople+'</b> people',stats.totalNodes>stats.distinctPeople?'<b>'+stats.totalNodes+'</b> positions':'','<b>'+stats.maxGeneration+'</b> generations',stats.places?'<b>'+stats.places+'</b> places':''].filter(Boolean).map(x=>'<span>'+x+'</span>').join('');
 for(let d=2;d<=stats.maxGeneration;d++){
  const opt=document.createElement('option');opt.value=d;opt.textContent=d===stats.maxGeneration?'All '+d+' generations':d+' generations';$('depth').add(opt)
 }
@@ -51,15 +56,20 @@ function setScale(value){
  scale=mode==='graph'?Math.max(.35,Math.min(value,1.75)):1;
  canvas.style.zoom=scale;$('scale').textContent=Math.round(scale*100)+'%';
 }
+function home(){
+ tree.scrollTo(0,0);center('A-1');
+ if(selected)center(selected);else if(filtered()&&preview.length)center(preview[ix]);
+ rest=[tree.scrollLeft,tree.scrollTop];
+}
 function fit(all=false){
  if(mode==='outline'){setScale(1);return}
- const width=canvas.getBoundingClientRect().width/scale;
- const height=canvas.getBoundingClientRect().height/scale;
+ const width=canvas.offsetWidth;
+ const height=canvas.offsetHeight;
  const min=all?.35:window.innerWidth<560?.81:.72;
  const h=height>0?(tree.clientHeight-50)/height:1;
  const w=width>0?(tree.clientWidth-55)/width:1;
  setScale(Math.max(min,Math.min(1,w,all||depth>4?1:h)));
- autoSize=true;tree.scrollTo(0,0);
+ autoSize=true;home();
 }
 function zoom(f){autoSize=false;const old=scale,x=tree.scrollLeft+tree.clientWidth/2,y=tree.scrollTop+tree.clientHeight/2;setScale(old*f);tree.scrollTo(x*scale/old-tree.clientWidth/2,y*scale/old-tree.clientHeight/2)}
 function trim(d){depth=d;closed=new Set(people.filter(t=>t.generation>=depth).map(t=>t.ahnentafel));$('depth').value=d}
@@ -70,15 +80,15 @@ function onRoot(){
 }
 function toggle(id){
  const n=byId.get(id).ahnentafel;
- const a=row(id).getBoundingClientRect();
+ const a=place(row(id));
  if(closed.has(n))closed.delete(n);else closed.add(n);
  repaint();
- const b=row(id).getBoundingClientRect();tree.scrollBy(b.left-a.left,b.top-a.top);
+ const b=place(row(id));tree.scrollBy(b.left-a.left,b.top-a.top);
  if(!row(selected))closeDetail(false);
  row(id).querySelector('.tog')?.focus({preventScroll:true});
 }
 function findMatches(){
- const st=$('st').value,side=$('side').value,q=$('q').value.trim().toLowerCase();
+ const st=$('st').value,side=$('side').value,q=fold($('q').value.trim());
  return people.filter(t=>{
   if(side&&t.ahnentafel>1&&firstSide(t)!==side)return false;
   if(st&&st!=='shared'&&(st==='living'||st==='cold'||st==='partial'?t.status!==st:grade(t)!==st))return false;
@@ -86,7 +96,7 @@ function findMatches(){
   if(!q)return true;
   if(/^a[- ]?\d+$/i.test(q)||/^\d{1,3}$/.test(q))return +q.replace(/\D/g,'')===t.ahnentafel;
   return q.split(/\s+/).every(token=>memo.get(t.id).includes(token));
- }).sort((a,b)=>Number(b.title.toLowerCase().includes(q))-Number(a.title.toLowerCase().includes(q))).map(t=>t.id);
+ }).sort((a,b)=>Number(fold(b.title).includes(q))-Number(fold(a.title).includes(q))).map(t=>t.id);
 }
 function filtered(){return Boolean($('q').value.trim()||$('st').value)}
 function refresh(step=0){
@@ -121,7 +131,7 @@ function show(id,focus=true){
  unveil(t);repaint();detail.hidden=false;
  const klass=grade(t),has=t.parentIds.length>0;
  const proof=klass==='private'?'Private':klass==='high'?'High confidence':levels[klass]+' link';
- const citations=t.citations.map(s=>'<li><small>'+esc(s.type)+'</small>'+link(s.url,s.label+' ↗')+'</li>').join('');
+ const citations=t.citations.map(s=>'<li><small>'+esc(s.type)+'</small>'+(s.url?link(s.url,s.label+' ↗'):esc(s.label))+'</li>').join('');
  const alternate=(t.also||[]).map(j=>{
   const a=byId.get(j),k=a.path.findIndex((v,i)=>v!==t.path[i]),via=byId.get(a.path[k]||a.childId);
   return '<div class="rel"><span>'+j+'</span><a class="rel-link" href="#'+j+'">Through '+esc(via.title)+'</a></div>';
@@ -164,7 +174,7 @@ $('view').onclick=e=>{
  const v=e.target.dataset.view;if(!v||v===mode)return;
  mode=v;tree.className=mode;$('zoom').hidden=mode!=='graph';$('howto').textContent=mode==='graph'?'Select a name for records · Use + to trace parents · Drag to move':'Select a name to see the records and the next source to check';
  for(const b of $('view').children)b.setAttribute('aria-pressed',b.dataset.view===mode?'true':'false');
- fit();if(selected)center(selected,true);else if(filtered()&&preview.length)center(preview[ix],true);else tree.scrollTo(0,0);
+ fit();if(selected)center(selected,true);else if(filtered()&&preview.length)center(preview[ix],true);else home();
 };
 $('reset').onclick=onRoot;$('minus').onclick=()=>zoom(1/1.15);$('plus').onclick=()=>zoom(1.15);$('scale').onclick=()=>fit(true);
 window.addEventListener('hashchange',handleHash);
@@ -192,6 +202,13 @@ function dragToPan(el,enabled){
  el.addEventListener('click',e=>{if(moved){e.stopImmediatePropagation();moved=false}},true);
 }
 dragToPan(tree,()=>mode==='graph');
-window.addEventListener('resize',()=>{if(autoSize){fit();if(selected)center(selected,true)}});
+window.addEventListener('resize',()=>{
+ if(!autoSize)return;
+ const old=scale,x=tree.scrollLeft+tree.clientWidth/2,y=tree.scrollTop+tree.clientHeight/2;
+ const moved=mode==='graph'&&Math.hypot(tree.scrollLeft-rest[0],tree.scrollTop-rest[1])>2;
+ fit();
+ if(selected)center(selected,true);
+ else if(moved)tree.scrollTo(x*scale/old-tree.clientWidth/2,y*scale/old-tree.clientHeight/2);
+});
 trim(4);repaint();if(window.innerWidth<570)$('view').querySelector('[data-view=outline]').click();fit();handleHash();
 

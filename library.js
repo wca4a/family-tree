@@ -9,6 +9,7 @@ const plain=s=>String(s??'').normalize('NFC').toLowerCase().replace(/ß/g,'ss').
 const german=s=>plain(String(s??'').normalize('NFC').toLowerCase().replace(/[äöü]/g,c=>({'ä':'ae','ö':'oe','ü':'ue'}[c])));
 const both=s=>plain(s)+'\n'+german(s)+'\n';
 
+const UNLINKED='Citation without a link';
 function siteOf(url){
  try{const u=new URL(url);return u.protocol==='https:'&&!u.username?u.hostname.replace(/^www\./,''):''}catch{return ''}
 }
@@ -26,12 +27,12 @@ for(const t of [...DATA.ancestors].sort((a,b)=>a.ahnentafel-b.ahnentafel)){
  if(!people.has(key))people.set(key,{title:t.title,dates:t.dates||'',ids:[],sides:new Set(),name:'',places:'',cited:false});
  const p=people.get(key);
  p.ids.push(t.id);p.sides.add(t.ahnentafel.toString(2).slice(0,2)==='10'?'2':'3');
- p.name+=both([t.title,t.aliases,t.dates].join(' '));p.places+=both((t.locations||[]).join(' '));
+ p.name+=both([t.title,t.aliases,t.dates].join(' '));p.places+=both([...(t.locations||[]),t.places].join(' '));
  entries.set(t.id,{person:p,confidence:t.confidence,mapped:Boolean(t.locations?.length)});
  for(const c of t.citations||[]){
-  const site=siteOf(c.url);if(!site)continue;
-  if(!sources.has(c.url))sources.set(c.url,{url:c.url,site,notes:[]});
-  const s=sources.get(c.url),type=c.type||'Reference',label=c.label||site;
+  const site=c.url===''?UNLINKED:siteOf(c.url),key=c.url||c.type+' '+c.label;if(!site)continue;
+  if(!sources.has(key))sources.set(key,{url:c.url,site,notes:[]});
+  const s=sources.get(key),type=c.type||'Reference',label=c.label||site;
   let n=s.notes.find(x=>x.type===type&&x.label===label);
   if(!n){n={type,label,people:new Set()};s.notes.push(n)}
   n.people.add(p);p.cited=true;
@@ -49,7 +50,7 @@ for(const [id,values] of [['type',types],['site',sites]])
  for(const v of [...values].sort((a,b)=>a.localeCompare(b,'en')))$(id).add(new Option(v,v));
 
 const cited=[...people.values()].filter(p=>p.cited);
-$('totals').append(make('b',null,count(sources.size,'source','sources')),' from ',make('b',null,count(sites.size,'website','websites')),', linked to ',make('b',null,count(cited.length,'person','people')));
+$('totals').append(make('b',null,count(sources.size,'source','sources')),' from ',make('b',null,count(sites.size-sites.has(UNLINKED),'website','websites')),', linked to ',make('b',null,count(cited.length,'person','people')));
 
 let state={},want=[],typing=false;
 const asId=s=>'A-'+Number(s.replace(/\D/g,''));
@@ -101,7 +102,7 @@ function linked(list){
 function note(s,n,current){
  const lead=p=>Number(p===current||named(p));
  return make('div',{class:'note'},make('small',null,n.type),
-  make('h3',null,make('a',{href:s.url,target:'_blank',rel:'noopener'},n.label,make('span',{'aria-hidden':'true'},' ↗'),make('span',{class:'unseen'},' opens in a new tab'))),
+  make('h3',null,!s.url?n.label:make('a',{href:s.url,target:'_blank',rel:'noopener'},n.label,make('span',{'aria-hidden':'true'},' ↗'),make('span',{class:'unseen'},' opens in a new tab'))),
   ...linked([...n.people].sort((a,b)=>lead(b)-lead(a))));
 }
 function card({s,hit},current){
@@ -161,7 +162,7 @@ function render(){
  showPerson(entry);showNames();
  $('status').textContent=found.length>perPage?'Showing '+(start+1).toLocaleString('en')+' to '+end.toLocaleString('en')+' of '+total:total;
  $('empty').hidden=found.length>0||Boolean(state.person&&!current);
- $('empty').textContent=current&&!narrowed?'No linked references are listed for this person yet.':'Try another spelling, a place or a tree ID such as A-192. Clear all returns to the full list.';
+ $('empty').textContent=current&&!narrowed?'No linked references are listed for this person yet.':'Try another spelling, a place or a tree ID such as '+($('q').placeholder.match(/A-\d+/)?.[0]??'A-192')+'. Clear all returns to the full list.';
  $('results').start=start+1;
  $('results').replaceChildren(...found.slice(start,end).map(item=>card(item,current)));
  showPages(last);
